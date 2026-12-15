@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "RedBrief · Reddit 帖评一键提取与中文总结",
+  "short_name": "RedBrief",
+  "version": "1.0.0",
+  "homepage_url": "https://scys.ai",
+  "description": "在 Reddit 帖子页一键抓取主帖与高赞评论，清洗去噪后拼好中文总结 Prompt，自动复制并跳转 ChatGPT / Grok。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "RedBrief · 一键提取并总结",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage", "clipboardWrite", "offscreen", "scripting", "activeTab"],
+  "host_permissions": [
+    "*://*.reddit.com/*",
+    "https://api.minimaxi.com/*",
+    "https://api.minimax.io/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.deepseek.com/*",
+    "https://dashscope.aliyuncs.com/*",
+    "https://api.moonshot.cn/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.reddit.com/r/*/comments/*"],
+      "js": ["src/core.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "minimum_chrome_version": "109"
+}

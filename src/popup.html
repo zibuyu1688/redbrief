@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RedBrief</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hd">
+      <div class="hd__logo">R</div>
+      <div class="hd__title">
+        <strong>RedBrief</strong>
+        <span>Reddit 帖评 → 中文总结 Prompt</span>
+      </div>
+      <button id="btn-options" class="icon-btn" type="button" title="设置">⚙</button>
+    </header>
+
+    <main>
+      <div id="page-state" class="state state--muted">正在检测当前页面…</div>
+
+      <button id="btn-run" class="run-btn" type="button">
+        <span class="run-btn__icon">⚡</span>
+        <span class="run-btn__label">一键提取并复制</span>
+      </button>
+
+      <div id="result" class="result" hidden></div>
+
+      <div class="block">
+        <div class="block__head">
+          <h2>目标工具</h2>
+          <span class="block__hint">记住上次选择</span>
+        </div>
+        <div class="seg" id="target-group">
+          <button type="button" data-value="chatgpt">ChatGPT</button>
+          <button type="button" data-value="grok">Grok</button>
+          <button type="button" data-value="copy">仅复制</button>
+        </div>
+        <div class="seg seg--api" id="api-target-group">
+          <button type="button" data-value="api-minimax">MiniMax</button>
+          <button type="button" data-value="api-openai">OpenAI</button>
+          <button type="button" data-value="api-claude">Claude</button>
+          <button type="button" data-value="api-deepseek">DeepSeek</button>
+          <button type="button" data-value="api-qwen">Qwen</button>
+          <button type="button" data-value="api-kimi">Kimi</button>
+        </div>
+        <p class="desc">API 直连需先在设置中开启并填写密钥</p>
+      </div>
+
+      <div class="block">
+        <div class="block__head">
+          <h2>提示词模式</h2>
+          <span class="block__hint">可自定义模板</span>
+        </div>
+        <select id="prompt-mode" class="select">
+          <option value="deep">1 分钟快速总结（原帖+共识+争议+建议）</option>
+          <option value="brief">精简要点（5 条以内）</option>
+          <option value="action">实操建议清单（可执行）</option>
+          <option value="custom">自定义模板</option>
+        </select>
+        <p id="mode-desc" class="desc"></p>
+      </div>
+
+      <footer>
+        <span>无需 API Key · 纯前端</span>
+        <span id="counter" class="counter"></span>
+        <a class="home-link" href="https://scys.ai" target="_blank" rel="noopener noreferrer" title="打开博主主页 scys.ai">博主主页 ↗</a>
+      </footer>
+    </main>
+
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
