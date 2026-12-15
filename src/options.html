@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RedBrief 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hd">
+        <div class="hd__logo">R</div>
+        <div>
+          <h1>RedBrief 设置</h1>
+          <p>所有配置保存在本机 chrome.storage.local，不上传任何数据</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>输出目标</h2>
+        <label class="row">
+          <span>目标工具</span>
+          <select id="target">
+            <option value="chatgpt">ChatGPT — https://chatgpt.com/</option>
+            <option value="grok">Grok — https://grok.com/</option>
+            <option value="copy">仅复制不跳转（粘贴给 WorkBuddy 等）</option>
+            <optgroup label="── API 直连（插件内出中文总结）──">
+              <option value="api-minimax">MiniMax 直连总结</option>
+              <option value="api-openai">ChatGPT / OpenAI 直连总结</option>
+              <option value="api-claude">Claude 直连总结</option>
+              <option value="api-deepseek">DeepSeek 直连总结</option>
+              <option value="api-qwen">通义千问 Qwen 直连总结</option>
+              <option value="api-kimi">Kimi 直连总结</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="row check">
+          <span>在 Reddit 页面右下角显示悬浮按钮</span>
+          <input type="checkbox" id="floatingButton" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>提示词模式</h2>
+        <label class="row">
+          <span>预设</span>
+          <select id="promptMode">
+            <option value="deep">1 分钟快速总结（原帖+共识+争议+建议）</option>
+            <option value="brief">精简要点（5 条以内）</option>
+            <option value="action">实操建议清单（可执行）</option>
+            <option value="custom">自定义模板</option>
+          </select>
+        </label>
+        <div class="field">
+          <div class="field__head">
+            <label for="customPrompt">自定义 Prompt 模板</label>
+            <button type="button" id="btn-reset-prompt" class="link-btn">恢复默认</button>
+          </div>
+          <textarea id="customPrompt" rows="7" spellcheck="false"></textarea>
+          <p class="hint">
+            模板会被原样放在内容之前。可选占位符：<code>{{subreddit}}</code>、<code>{{title}}</code>、<code>{{url}}</code>、<code>{{count}}</code>。
+            若不写占位符也没关系，清洗后的正文会自动附在后面。
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>抓取与篇幅</h2>
+        <label class="row">
+          <span>高赞一级评论上限（60～80 推荐）</span>
+          <input type="number" id="maxTopLevel" min="1" max="200" step="1" />
+        </label>
+        <label class="row">
+          <span>每条一级评论保留的二级回复数</span>
+          <input type="number" id="maxReplies" min="0" max="5" step="1" />
+        </label>
+        <label class="row check">
+          <span>篇幅超限时自动减少二级回复（优先保住一级评论）</span>
+          <input type="checkbox" id="autoReplies" />
+        </label>
+        <label class="row">
+          <span>总输出字符上限</span>
+          <input type="number" id="maxChars" min="2000" max="200000" step="1000" />
+        </label>
+        <p class="hint">
+          默认 19000 字符（约 1.9 万），落在 15,000～20,000 区间内，可直接粘贴进 ChatGPT / Grok 网页端。
+          清洗规则固定为：剔除 AutoModerator、[deleted]/[removed]、广告位、少于 15 字符的水评；按赞同数降序取高赞评论。
+        </p>
+      </section>
+
+      <section class="card" id="api-card">
+        <h2>API 直连（可选）</h2>
+        <p class="hint">
+          6 家服务商分别配置，互不干扰。API Key 只保存在本机 <code>chrome.storage.local</code>，不上传任何数据。
+          切换服务商会保留各自的填写内容；默认模式仍然完全不需要任何 API Key。
+        </p>
+        <label class="row">
+          <span>当前配置的服务商</span>
+          <select id="activeProvider"></select>
+        </label>
+        <label class="row check">
+          <span>启用该服务商的直连总结</span>
+          <input type="checkbox" id="apiEnabled" />
+        </label>
+        <label class="row">
+          <span>API Key（仅保存在本机）</span>
+          <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" />
+        </label>
+        <label class="row">
+          <span>接口 Base URL</span>
+          <input type="text" id="apiBaseUrl" />
+        </label>
+        <label class="row">
+          <span>模型</span>
+          <input type="text" id="apiModel" list="api-model-list" />
+          <datalist id="api-model-list"></datalist>
+        </label>
+        <label class="row" id="effort-row">
+          <span>思考深度（仅 MiniMax）</span>
+          <select id="apiEffort">
+            <option value="default">默认（模型自行决定，M4/M3.1 为 max）</option>
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+            <option value="xhigh">xhigh</option>
+            <option value="max">max</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="button" id="btn-test" class="btn btn--ghost">测试连接</button>
+          <span id="test-state" class="test-state"></span>
+        </div>
+        <p class="hint" id="api-note"></p>
+        <p class="hint" id="api-key-link"></p>
+      </section>
+
+      <div class="savebar">
+        <span id="save-state">修改后自动保存</span>
+        <a class="home-link" href="https://scys.ai" target="_blank" rel="noopener noreferrer" title="打开博主主页 scys.ai">博主主页 · scys.ai ↗</a>
+        <button type="button" id="btn-reset-all" class="btn btn--danger">恢复全部默认</button>
+      </div>
+    </div>
+
+    <script src="core.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+/* RedBrief · 注入样式（全部加 redbrief- 前缀并使用 all: initial 隔离，避免与 Reddit 样式冲突） */
+
+#redbrief-fab {
+  all: initial;
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #1a1a1b;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  user-select: none;
+}
+
+#redbrief-fab:hover {
+  background: #262628;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+#redbrief-fab:active {
+  transform: translateY(0);
+}
+
+#redbrief-fab:focus-visible {
+  outline: 2px solid #ff4500;
+  outline-offset: 2px;
+}
+
+#redbrief-fab.redbrief-fab--busy {
+  cursor: progress;
+  opacity: 0.92;
+}
+
+#redbrief-fab .redbrief-fab__logo {
+  all: initial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ff4500;
+  color: #fff;
+  font-family: "Arial Black", -apple-system, sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+#redbrief-fab .redbrief-fab__col {
+  all: initial;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+#redbrief-fab .redbrief-fab__text {
+  all: initial;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#redbrief-fab .redbrief-fab__sub {
+  all: initial;
+  color: rgba(255, 255, 255, 0.62);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+#redbrief-toast {
+  all: initial;
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  z-index: 2147483001;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 340px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #1a1a1b;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#redbrief-toast.redbrief-toast--show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#redbrief-toast .redbrief-toast__body {
+  all: initial;
+  flex: 1;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#redbrief-toast.redbrief-toast--success {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(70, 209, 133, 0.55);
+}
+
+#redbrief-toast.redbrief-toast--error {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 69, 0, 0.7);
+}
+
+#redbrief-toast .redbrief-toast__close {
+  all: initial;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#redbrief-toast .redbrief-toast__close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
